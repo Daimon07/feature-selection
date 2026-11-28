@@ -20,8 +20,8 @@ We plot the mean square errors against λ.
 # Run
 
 Install the following dependencies
-`python -m pip install numpy pandas scikit-learn matplotlib`
-`python main.py`
+`python -m pip install -r requirements.txt`
+
 
 # Citation
 
