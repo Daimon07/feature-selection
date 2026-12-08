@@ -22,3 +22,39 @@ def plot_ridge(lambda_values, mse_train_list, mse_test_list, norm_coeffs):
     plt.grid(True)
 
     plt.show()
+
+
+def plot_lasso(lambda_values, mse_train_list, mse_test_list, sparsity_list, selected_features_list):
+
+    plt.figure()
+    plt.semilogx(lambda_values, mse_train_list, label="Training MSE")
+    plt.semilogx(lambda_values, mse_test_list, label="Testing MSE")
+    plt.xlabel("Lambda")
+    plt.ylabel("MSE")
+    plt.title("LASSO: MSE vs Lambda")
+    plt.legend()
+    plt.grid(True)
+
+    plt.figure()
+    plt.semilogx(lambda_values, sparsity_list)
+    plt.xlabel("Lambda")
+    plt.ylabel("Sparsity")
+    plt.title("LASSO: Sparsity vs Lambda")
+    plt.grid(True)
+
+    plt.figure()
+    plt.semilogx(lambda_values, selected_features_list)
+    plt.xlabel("Lambda")
+    plt.ylabel("Number of Selected Sensors")
+    plt.title("LASSO: Selected Sensors vs Lambda")
+    plt.grid(True)
+
+    plt.figure()
+    plt.scatter(selected_features_list, mse_train_list, label="Training MSE")
+    plt.scatter(selected_features_list, mse_test_list, label="Testing MSE")
+    plt.xlabel("Number of Selected Sensors")
+    plt.ylabel("MSE")
+    plt.title("LASSO: Predictive Performance vs Selected Sensors")
+    plt.legend()
+    plt.grid(True)
+    plt.show()

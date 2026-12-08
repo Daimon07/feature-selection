@@ -16,6 +16,43 @@ def ridge(x_train, y_train, lam, identity_matrix):
 
     return beta_ridge
 
-def lasso(x_train, y_train, lam):
-    linear_model()
-    return;
+def kkt_soft_threshold(c, lam):
+    if c > lam:
+        return c - lam
+    elif c < -lam:
+        return c + lam
+    else:
+        return 0
+    
+def lasso_cd(x_train, y_train, lam):
+
+    n, p = x_train.shape
+    y_train = y_train.ravel()
+    beta_lasso = np.zeros(p)
+
+    residual = y_train - x_train @ beta_lasso
+
+    for k in range(1000):
+
+        beta_old = beta_lasso.copy()
+
+        for j in range(p):
+
+            x_j = x_train[:, j]
+            r_j = residual + x_j * beta_lasso[j]
+
+            c_j = np.dot(x_j, r_j)
+            a_j = np.dot(x_j, x_j)
+
+            if a_j == 0:
+                return;
+
+            if j == 0:
+                beta_lasso[j] = c_j / a_j
+            else:
+                beta_lasso[j] = kkt_soft_threshold(c_j, lam) / a_j
+
+            residual = r_j - x_j * beta_lasso[j]
+
+            
+    return beta_lasso.reshape(-1, 1)

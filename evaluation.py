@@ -8,3 +8,10 @@ def mse(y_train_pred, y_test_pred, y_train, y_test):
 
     return mse_train, mse_test
 
+def sparsity(beta):
+    all_features = beta[1:].size
+    selected_features = np.count_nonzero(beta[1:])
+
+    sparsity_value = 1 - selected_features / all_features
+
+    return sparsity_value
