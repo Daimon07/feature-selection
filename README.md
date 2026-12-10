@@ -13,11 +13,7 @@ The `np.linalg.lstsq` method accounts for the rank deficiency (only 446 out of t
 Ridge solves `(X.T @ X + λD) β = X.T @ y` with `np.linalg.solve`
 Our λ sweeps from 10E-3 to 10E12.
 
-LASSO solves using ISTA/FISTA and coordinate descent, we will use both methods and specifically see the differences in the derivations of both formulas.
-
-Our objective for Ridge targets the minimization of the sum of mean squared errors + the L2 norm of λ
-
-We plot the mean square errors against λ.
+LASSO solves using coordinate descent, with a self derivation using inner products and then running a range of λ values and seeing how sparsity varies with performance.
 
 # Run
 
